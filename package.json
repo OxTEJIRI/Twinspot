@@ -1,0 +1,17 @@
+{
+  "name": "second-opinion",
+  "version": "1.0.0",
+  "description": "Is this Solana token the real one, or a copy? Powered by the CoinGecko API.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/engine.test.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
