@@ -7,6 +7,7 @@ Anyone can launch a token called "dogwifhat" with dogwifhat's logo, website and 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) (Superteam Earn x Coingecko API), **Consumer Apps** track. All code in this repository was written during the hackathon, from 1 Dec 2026 onward. Nothing here existed before.
 
 - **Live demo:** https://usetwinspot.vercel.app
+- **Demo video (2:19):** https://x.com/0xTEJIRI/status/2132846678885478849 (also embedded in the app's "How it works" section)
 - **Try it without setup:** open the app and press **a known copy**.
 
 ![Twinspot home: spot the fake before you buy](docs/home.jpg)
