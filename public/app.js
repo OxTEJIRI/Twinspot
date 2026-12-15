@@ -300,6 +300,7 @@ $$('#navLinks a').forEach((a) => a.addEventListener('click', closeMenu));
 async function loadTicker() {
   try {
     const { tokens } = await api('/api/originals');
+    if (!tokens?.length) throw new Error('no prices');
     const items = tokens
       .map((t) => `<button class="tk" data-tk="${esc(t.address)}" title="Check ${esc(t.name)}">${pic(t)}<span>${esc(t.name)}</span> <b>${price(t.price)}</b> <small>${esc(short(t.address))}</small></button>`)
       .join('');
