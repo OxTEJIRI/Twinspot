@@ -352,7 +352,9 @@ h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(
   .summary .stat { padding: 12px 6px; } .summary .stat b { font-size: 26px; }
   .radar { padding: 20px; border-radius: 24px; gap: 18px; }
   .radar-copy h2, .how h2 { font-size: 32px; }
-  .rrow time { display: none; }
+  .rrow time, .rrow .pill { display: none; }
+  .rrow { padding: 12px; gap: 12px; }
+  .rrow .pics { width: 54px; }
   .section { padding-top: 48px; }
   .steps { grid-template-columns: 1fr; }
   .how .section { padding-top: 56px; padding-bottom: 56px; }
