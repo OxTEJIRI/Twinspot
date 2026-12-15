@@ -6,12 +6,14 @@ Anyone can launch a token called "dogwifhat" with dogwifhat's logo, website and 
 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) (Superteam Earn x CoinGecko API), **Consumer Apps** track. All code in this repository was written during the hackathon, from 1 Dec 2026 onward. Nothing here existed before.
 
-- **Live demo:** _add the deployed URL here_
+- **Live demo:** https://twinspot-nine.vercel.app
 - **Try it without setup:** open the app and press **a known copy**.
 
 | Which one is the real one? | Why a copy is a copy |
 |---|---|
-| ![Searching a name ranks every token that uses it](docs/which-is-real.jpg) | ![A copy of dogwifhat, side by side with the real token](docs/copy-verdict.jpg) |
+| ![Searching a name ranks every token that uses it](docs/which-is-real.jpg) | ![A copy of dogwifhat, side by side with the real token, with a button to get the real one](docs/copy-verdict.jpg) |
+
+![Every finding in plain words, with the CoinGecko endpoint it came from, and a button to warn a friend](docs/findings.jpg)
 
 ## What it does
 
