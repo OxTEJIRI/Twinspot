@@ -71,7 +71,7 @@ Deploys to Vercel as-is (`public/` is served statically, `api/*.js` become funct
 ## Project layout
 
 ```
-api/check.js, api/wallet.js   serverless handlers (also mounted by server.js locally)
+api/check.js, api/wallet.js   serverless handlers (also mounted by dev-server.js locally)
 lib/cg.js                     CoinGecko client: key, caching, retries
 lib/engine.js                 look-alike search, logo comparison, verdict rules, wallet scan
 public/                       the app (plain HTML/CSS/JS, no build step)
