@@ -37,7 +37,8 @@ http
       res.end(body);
     } catch {
       res.statusCode = 404;
-      res.end('Not found');
+      res.setHeader('content-type', types['.html']);
+      res.end(await readFile(join(root, '404.html')).catch(() => 'Not found'));
     }
   })
   .listen(process.env.PORT || 3000, () => console.log(`Twinspot running on http://localhost:${process.env.PORT || 3000}`));

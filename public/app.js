@@ -37,7 +37,7 @@ async function api(path) {
 // ---------- plain-English explainers ----------
 const TIPS = {
   pools: 'Trading pools hold the money people trade against. If a pool is small, selling even a little can crash the price, or you may not be able to sell at all.',
-  listed: 'CoinGecko lists a token as a coin only after reviewing it. A listed token is the established one. Copies are almost never listed.',
+  listed: 'Coingecko lists a token as a coin only after reviewing it. A listed token is the established one. Copies are almost never listed.',
   age: "How long ago the token's first trading pool appeared. Copies are usually days or weeks old. The real token has often been around for years.",
   mint: "Mint authority means the creator can still create new tokens whenever they like, which can water down everyone else's share.",
   freeze: "Freeze authority means the creator can lock your tokens so you can't move or sell them.",
@@ -55,7 +55,7 @@ const SIGNAL_TIPS = [
   [/honeypot/i, 'honeypot'],
   [/top 10 wallets/i, 'holders'],
   [/trading pools/i, 'pools'],
-  [/listed on CoinGecko|Not listed/i, 'listed'],
+  [/listed on Coingecko|Not listed/i, 'listed'],
   [/same name|logo/i, 'lookalike'],
   [/old|Trading for|Brand new/i, 'age'],
 ];
@@ -131,7 +131,7 @@ function diffTable(r) {
       ${row(`Token address ${tip('address')}`, esc(short(t.address)), esc(short(R.address)), 'mono', true)}
       ${row(`Money in pools ${tip('pools')}`, money(t.liquidity), money(R.liquidity), 'x')}
       ${row(`Trading for ${tip('age')}`, ageText(t.age), ageText(R.age), 'x')}
-      ${row(`Listed on CoinGecko ${tip('listed')}`, t.cgId ? 'Yes' : 'No', R.cgId ? 'Yes' : 'No', 'x')}
+      ${row(`Listed on Coingecko ${tip('listed')}`, t.cgId ? 'Yes' : 'No', R.cgId ? 'Yes' : 'No', 'x')}
     </div>
   </section>`;
 }
@@ -144,7 +144,7 @@ function factsCard(r) {
     <div class="stats">
       <div class="stat"><span>In trading pools ${tip('pools')}</span><b>${money(t.liquidity)}</b></div>
       <div class="stat"><span>Trading for ${tip('age')}</span><b>${ageText(t.age)}</b></div>
-      <div class="stat"><span>On CoinGecko ${tip('listed')}</span><b>${t.cgId ? 'Yes' : 'No'}</b></div>
+      <div class="stat"><span>On Coingecko ${tip('listed')}</span><b>${t.cgId ? 'Yes' : 'No'}</b></div>
       ${t.price != null ? `<div class="stat"><span>Price</span><b>${price(t.price)}</b></div>` : ''}
     </div>
     <div class="addr" style="flex-basis:100%">${esc(t.address)} <button data-copy="${esc(t.address)}" data-label="Copy">Copy</button> ${tip('address')}</div>
@@ -153,7 +153,7 @@ function factsCard(r) {
 
 function renderAddress(r) {
   const via = r.resolvedVia === 'link' ? '<p class="via">Found the token address in your link.</p>' : r.resolvedVia === 'pool' ? '<p class="via">Your link pointed to a trading pool, so we checked the token traded in it.</p>' : '';
-  const signals = r.signals.map((s) => `<div class="sig"><span class="dot ${s.level}"></span><div>${esc(s.text)} ${signalTip(s.text)}<small>source: CoinGecko ${esc(s.src.replace(/^GET /, ''))}</small></div></div>`).join('');
+  const signals = r.signals.map((s) => `<div class="sig"><span class="dot ${s.level}"></span><div>${esc(s.text)} ${signalTip(s.text)}<small>source: Coingecko ${esc(s.src.replace(/^GET /, ''))}</small></div></div>`).join('');
   const others = (r.lookalikes || []).filter((l) => !r.real || l.address !== r.real.address).slice(0, 6);
   const side = `<aside>
       <div class="side-dark"><b>What is a copy?</b><p>Copies use a famous token's name and logo so people buy the wrong one. The address is the only thing they can't copy. Always check it.</p></div>
@@ -169,7 +169,7 @@ function renderName(r) {
   if (!r.results.length) return `<div class="card"><p class="lead">${esc(r.message || 'Nothing found.')}</p></div>`;
   const lead = r.realFound
     ? `Several Solana tokens go by <b>${esc(r.query)}</b>. Only one is the established, listed token.`
-    : `We found these tokens for <b>${esc(r.query)}</b>, but none is listed on CoinGecko, so we can't point to a real one. Be careful.`;
+    : `We found these tokens for <b>${esc(r.query)}</b>, but none is listed on Coingecko, so we can't point to a real one. Be careful.`;
   const items = r.results
     .map((t, i) => `<div class="item ${t.verdict}" style="animation-delay:${i * 60}ms">${pic(t)}<div class="mid">
         <b>${esc(t.name)}</b> <span class="fine">${esc(t.symbol)}</span> <span class="pill ${t.verdict}">${esc(t.headline)}</span>
@@ -184,7 +184,7 @@ function renderWallet(r) {
   const s = r.summary;
   const head = s.copies
     ? `<section class="verdict copy"><div class="v-icon">${ICON.copy}</div><div class="v-text"><small>WALLET SCAN</small><h2>${s.copies} token${s.copies > 1 ? 's' : ''} here look${s.copies > 1 ? '' : 's'} like ${s.copies > 1 ? 'copies' : 'a copy'}</h2><p>Worth about ${money(s.copyValue)}. Copies are often sent to wallets as bait. Don't visit sites or approve anything they point to.</p></div></section>`
-    : `<section class="verdict real"><div class="v-icon">${ICON.real}</div><div class="v-text"><small>WALLET SCAN</small><h2>No copies of well-known tokens found</h2><p>${s.unverified ? `${s.unverified} token${s.unverified > 1 ? 's are' : ' is'} not listed on CoinGecko, so we can't vouch for ${s.unverified > 1 ? 'them' : 'it'}.` : 'Everything here is listed on CoinGecko.'}</p></div></section>`;
+    : `<section class="verdict real"><div class="v-icon">${ICON.real}</div><div class="v-text"><small>WALLET SCAN</small><h2>No copies of well-known tokens found</h2><p>${s.unverified ? `${s.unverified} token${s.unverified > 1 ? 's are' : ' is'} not listed on Coingecko, so we can't vouch for ${s.unverified > 1 ? 'them' : 'it'}.` : 'Everything here is listed on Coingecko.'}</p></div></section>`;
   const rows = r.tokens
     .map((t, i) => `<div class="item ${t.verdict}" style="animation-delay:${i * 40}ms">${pic(t)}<div class="mid"><b>${esc(t.name || 'Unknown token')}</b> <span class="fine">${esc(t.symbol || short(t.address))}</span>
       <span class="pill ${t.verdict}">${t.verdict === 'copy' ? 'Looks like a copy' : t.verdict === 'real' ? 'Listed' : 'Not verified'}</span>
@@ -210,7 +210,7 @@ async function runCheck(q) {
   setMode('check');
   $('#q').value = q;
   history.replaceState(null, '', `?q=${encodeURIComponent(q)}`);
-  out.innerHTML = loading('Looking for twins…', 'Asking CoinGecko and comparing every look-alike.');
+  out.innerHTML = loading('Looking for twins…', 'Asking Coingecko and comparing every look-alike.');
   showResults();
   try {
     const r = await api(`/api/check?q=${encodeURIComponent(q)}`);
@@ -257,7 +257,11 @@ $('#searchForm').addEventListener('submit', (e) => {
 $('#connect').addEventListener('click', async () => {
   const provider = window.phantom?.solana ?? window.solana;
   if (!provider?.isPhantom) {
-    out.innerHTML = errBox('Phantom was not found in this browser. Paste your wallet address instead.');
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const inPhantom = `https://phantom.app/ul/browse/${encodeURIComponent(location.href)}?ref=${encodeURIComponent(location.origin)}`;
+    out.innerHTML = mobile
+      ? `<div class="card phantom-help"><h3>Open Twinspot in Phantom</h3><p class="lead">On a phone, Phantom can only connect inside its own browser. Open Twinspot there, then tap Connect Phantom again. Or paste your wallet address in the box above.</p><a class="btn primary" href="${inPhantom}">Open in Phantom</a></div>`
+      : errBox('Phantom was not found in this browser. Install the Phantom extension, or paste your wallet address instead.');
     return showResults();
   }
   try {

@@ -4,10 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Twinspot: spot the fake Solana token before you buy</title>
-  <meta name="description" content="Paste a Solana token, a link or a name. Twinspot shows which token is real, which ones are copies, and why, using CoinGecko data." />
+  <meta name="description" content="Paste a Solana token, a link or a name. Twinspot shows which token is real, which ones are copies, and why, using Coingecko data." />
   <meta name="theme-color" content="#FBF8F1" />
+  <link rel="canonical" href="https://usetwinspot.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Twinspot" />
+  <meta property="og:url" content="https://usetwinspot.vercel.app/" />
   <meta property="og:title" content="Twinspot: spot the fake before you buy" />
-  <meta property="og:description" content="Is this Solana token the real one, or a copy? Free, read-only, powered by CoinGecko data." />
+  <meta property="og:description" content="Is this Solana token the real one, or a copy? Free, read-only, powered by Coingecko API." />
+  <meta property="og:image" content="https://usetwinspot.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Twinspot: a real dogwifhat token next to its copy" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Twinspot: spot the fake before you buy" />
+  <meta name="twitter:description" content="Is this Solana token the real one, or a copy? Free, read-only, powered by Coingecko API." />
+  <meta name="twitter:image" content="https://usetwinspot.vercel.app/og.png" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +54,7 @@
       <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="ring"></i></div>
       <div class="wrap hero-row">
         <div class="hero-copy">
-          <span class="badge rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Free · Read-only · Powered by CoinGecko data</span>
+          <span class="badge rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Free · Read-only · Powered by Coingecko data</span>
           <h1 class="rise d1">Spot the fake<br />before you buy.</h1>
           <p class="lede rise d2">Anyone can copy a token's name, logo and website. Twinspot shows you which one is real, which ones are copies, and why, in plain words.</p>
 
@@ -78,12 +90,12 @@
         <div class="twins" aria-hidden="true">
           <div class="twin real">
             <div class="tw-head"><img src="https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg" alt="" /><div><b>dogwifhat</b><small>$WIF</small></div></div>
-            <dl><div><dt>In pools</dt><dd>$2.2M</dd></div><div><dt>Trading for</dt><dd>3.1 years</dd></div><div><dt>On CoinGecko</dt><dd class="g">Yes</dd></div></dl>
+            <dl><div><dt>In pools</dt><dd>$2.2M</dd></div><div><dt>Trading for</dt><dd>3.1 years</dd></div><div><dt>On Coingecko</dt><dd class="g">Yes</dd></div></dl>
             <span class="tag g">REAL</span>
           </div>
           <div class="twin copy">
             <div class="tw-head"><img src="https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg" alt="" /><div><b>dogwifhat</b><small>WIF</small></div></div>
-            <dl><div><dt>In pools</dt><dd class="r">$255</dd></div><div><dt>Trading for</dt><dd class="r">19 days</dd></div><div><dt>On CoinGecko</dt><dd class="r">No</dd></div></dl>
+            <dl><div><dt>In pools</dt><dd class="r">$255</dd></div><div><dt>Trading for</dt><dd class="r">19 days</dd></div><div><dt>On Coingecko</dt><dd class="r">No</dd></div></dl>
             <span class="tag r">COPY</span>
             <i class="scan"></i>
           </div>
@@ -104,7 +116,7 @@
         <div class="radar-copy">
           <span class="live"><i></i>LIVE</span>
           <h2>Copy radar</h2>
-          <p>New Solana tokens named like a well-known one, caught from CoinGecko's newest pools. Refreshes every minute.</p>
+          <p>New Solana tokens named like a well-known one, caught from Coingecko's newest pools. Refreshes every minute.</p>
           <p class="fine" id="radarMeta">Scanning the newest pools…</p>
         </div>
         <div class="radar-side">
@@ -141,12 +153,12 @@
       <div class="wrap section">
         <div class="how-head reveal">
           <h2>Names can be copied.<br /><span>Addresses can't.</span></h2>
-          <p>Twinspot checks every token that looks like yours, using CoinGecko's Solana data, and shows its work.</p>
+          <p>Twinspot checks every token that looks like yours, using Coingecko's Solana data, and shows its work.</p>
         </div>
         <div class="steps reveal">
           <div class="step lift"><span>01</span><b>Find the twins</b><p>Every token using the same name, a one-letter typo, or a look-alike spelling like B0NK.</p></div>
           <div class="step lift"><span>02</span><b>Compare the logos</b><p>Picture by picture, so a re-saved copy of the real logo still gets caught.</p></div>
-          <div class="step lift"><span>03</span><b>Find the original</b><p>The real one is the token CoinGecko lists. Copies are newer, thinner and often borrow its website.</p></div>
+          <div class="step lift"><span>03</span><b>Find the original</b><p>The real one is the token Coingecko lists. Copies are newer, thinner and often borrow its website.</p></div>
           <div class="step lift"><span>04</span><b>Show the proof</b><p>Every finding names its source. When we can't tell, we say "Not verified".</p></div>
         </div>
       </div>
@@ -161,12 +173,12 @@
             <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#26272D"/><circle cx="13.5" cy="18" r="6" fill="#2BB39A"/><g class="lens"><circle cx="24" cy="18" r="8.5" fill="none" stroke="#F2B134" stroke-width="3"/><circle cx="24" cy="18" r="4.2" fill="#F2B134"/><path d="M30 24.5l4.5 4.5" stroke="#F2B134" stroke-width="3.2" stroke-linecap="round"/></g></svg>
             <span class="word">twin<span>spot</span></span>
           </a>
-          <p>Spot the fake before you buy. A free second opinion on any Solana token, built on CoinGecko data.</p>
+          <p>Spot the fake before you buy. A free second opinion on any Solana token, built on Coingecko data.</p>
           <button class="btn gold" data-mode="check">Check a token now</button>
         </div>
         <div class="foot-col"><b>Product</b><a href="#check" data-mode="check">Check a token</a><a href="#check" data-mode="check" data-focus="name">Which one is real?</a><a href="#check" data-mode="wallet">Scan my wallet</a><a href="#radar">Copy radar</a></div>
         <div class="foot-col"><b>Learn</b><a href="#how">How Twinspot decides</a><a href="#how">What is a copy token?</a><a href="#how">Why the address matters</a></div>
-        <div class="foot-col"><b>Built with</b><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a><a href="https://solana.com" target="_blank" rel="noopener">Solana</a><a href="https://github.com/OxTEJIRI/Twinspot" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="foot-col"><b>Built with</b><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Coingecko API</a><a href="https://solana.com" target="_blank" rel="noopener">Solana</a><a href="https://github.com/OxTEJIRI/Twinspot" target="_blank" rel="noopener">GitHub</a></div>
       </div>
       <div class="foot-word" aria-hidden="true">twinspot</div>
       <div class="foot-bottom">
