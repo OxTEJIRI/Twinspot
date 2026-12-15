@@ -16,6 +16,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const routes = {
   '/api/check': (await import('./api/check.js')).default,
   '/api/wallet': (await import('./api/wallet.js')).default,
+  '/api/radar': (await import('./api/radar.js')).default,
+  '/api/originals': (await import('./api/originals.js')).default,
 };
 
 http

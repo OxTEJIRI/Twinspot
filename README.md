@@ -6,14 +6,16 @@ Anyone can launch a token called "dogwifhat" with dogwifhat's logo, website and 
 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) (Superteam Earn x CoinGecko API), **Consumer Apps** track. All code in this repository was written during the hackathon, from 1 Dec 2026 onward. Nothing here existed before.
 
-- **Live demo:** https://twinspot-nine.vercel.app
+- **Live demo:** https://usetwinspot.vercel.app
 - **Try it without setup:** open the app and press **a known copy**.
 
-| Which one is the real one? | Why a copy is a copy |
-|---|---|
-| ![Searching a name ranks every token that uses it](docs/which-is-real.jpg) | ![A copy of dogwifhat, side by side with the real token, with a button to get the real one](docs/copy-verdict.jpg) |
+![Twinspot home: spot the fake before you buy](docs/home.jpg)
 
-![Every finding in plain words, with the CoinGecko endpoint it came from, and a button to warn a friend](docs/findings.jpg)
+![A copy of dogwifhat: the verdict, a button to get the real one, and "Spot the difference"](docs/copy-verdict.jpg)
+
+| On a phone: the verdict | On a phone: spot the difference |
+|---|---|
+| ![Phone verdict](docs/phone-verdict.jpg) | ![Phone comparison](docs/phone-difference.jpg) |
 
 ## What it does
 
@@ -22,6 +24,9 @@ Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-ta
 - **Get the real one.** When a token is a copy, a button opens the *real* token on Jupiter, with a link to its CoinGecko page. Twinspot only opens a link: it never trades for you.
 - **Warn a friend.** Every result can be shared as a link or as a ready-made X post naming the copy and the real token's address.
 - **Plain-English explainers.** A "?" next to every term (trading pools, mint authority, honeypot...) explains it in one sentence, and "How Twinspot decides" explains the method for newcomers.
+- **Copy radar (live).** Every minute Twinspot scans the 200 newest Solana pools on CoinGecko (`GET /onchain/networks/solana/new_pools?include=base_token`) and lists new, unlisted tokens whose name matches a well-known Solana coin's name or ticker (from `GET /coins/markets?category=solana-ecosystem` and `solana-meme-coins`). Click one to check it.
+- **Verified originals, live.** A scrolling strip of well-known Solana tokens with live prices from `tokens/multi`. Click any to check it.
+- **Spot the difference.** A copy is shown row by row against the real token: what a copy can fake (name, logo, website) is marked *same* or *borrowed*, and what it can't (address, money in pools, age, CoinGecko listing) is compared side by side.
 - **Type a name instead.** Searching "dogwifhat" ranks every Solana token that uses the name, marks the real one, and labels the rest.
 - **Scan my wallet.** Connect Phantom or paste an address. Every token you hold is checked, and copies are listed first with the value at risk. This reads your public address only: nothing is signed and nothing is sent.
 - **Every claim is traceable.** Each finding shows which CoinGecko endpoint it came from. Where the data can't answer a question, it says "not verified" instead of guessing.
@@ -37,6 +42,8 @@ CoinGecko data is the whole product. Everything below goes through `lib/cg.js` (
 | Finding tokens that use the same name | `GET /onchain/search/pools?query=...&network=solana` |
 | How old a token's first trading pool is | `GET /onchain/networks/solana/tokens/{address}/pools` |
 | Which token a pasted DexScreener or GeckoTerminal pool link is about | `GET /onchain/networks/solana/pools/{address}` |
+| Copy radar: the newest Solana pools and their tokens | `GET /onchain/networks/solana/new_pools?include=base_token` |
+| Copy radar: well-known Solana coins to compare against | `GET /coins/markets?category=solana-ecosystem` (and `solana-meme-coins`) |
 
 The logic, in short:
 
@@ -73,7 +80,7 @@ Deploys to Vercel as-is (`public/` is served statically, `api/*.js` become funct
 ## Project layout
 
 ```
-api/check.js, api/wallet.js   serverless handlers (also mounted by dev-server.js locally)
+api/*.js                      serverless handlers: check, wallet, radar, originals (also mounted by dev-server.js locally)
 lib/cg.js                     CoinGecko client: key, caching, retries
 lib/engine.js                 look-alike search, logo comparison, verdict rules, wallet scan
 public/                       the app (plain HTML/CSS/JS, no build step)
