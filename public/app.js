@@ -1,4 +1,4 @@
-// Second Opinion front end: plain JavaScript, no build step.
+// Twinspot front end: plain JavaScript, no build step.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 

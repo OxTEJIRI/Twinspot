@@ -1,5 +1,5 @@
 {
-  "name": "second-opinion",
+  "name": "twinspot",
   "version": "1.0.0",
   "description": "Is this Solana token the real one, or a copy? Powered by the CoinGecko API.",
   "type": "module",

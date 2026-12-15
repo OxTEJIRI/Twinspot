@@ -1,8 +1,8 @@
-# Second Opinion
+# Twinspot
 
 **Before you buy a Solana token, find out whether it's the real one or a copy.**
 
-Anyone can launch a token called "dogwifhat" with dogwifhat's logo, website and X account, then wait for someone to buy the wrong one. Second Opinion takes a token address (or just a name) and tells you in plain words which one is the original, which ones are copies, and why. It can also scan your wallet for tokens that copy well-known ones.
+Anyone can launch a token called "dogwifhat" with dogwifhat's logo, website and X account, then wait for someone to buy the wrong one. Twinspot takes a token address (or just a name) and tells you in plain words which one is the original, which ones are copies, and why. It can also scan your wallet for tokens that copy well-known ones.
 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) (Superteam Earn x CoinGecko API), **Consumer Apps** track. All code in this repository was written during the hackathon, from 1 Dec 2026 onward. Nothing here existed before.
 
@@ -51,8 +51,8 @@ The decision rules live in `judge()` in [`lib/engine.js`](lib/engine.js) and are
 Requires Node 20.12 or newer.
 
 ```bash
-git clone <this repo>
-cd second-opinion
+git clone https://github.com/OxTEJIRI/Twinspot.git
+cd Twinspot
 npm install
 cp .env.example .env     # then put your CoinGecko API key in CG_API_KEY
 npm start                # http://localhost:3000

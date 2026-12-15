@@ -38,4 +38,4 @@ http
       res.end('Not found');
     }
   })
-  .listen(process.env.PORT || 3000, () => console.log(`Second Opinion running on http://localhost:${process.env.PORT || 3000}`));
+  .listen(process.env.PORT || 3000, () => console.log(`Twinspot running on http://localhost:${process.env.PORT || 3000}`));
