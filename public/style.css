@@ -360,7 +360,7 @@ h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(
 .attr { margin: 0; font-size: 13px; color: var(--mute); }
 .attr a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(23, 24, 28, .3); }
 .attr a:hover { color: var(--teal); }
-.ticker-attr { padding-top: 10px; text-align: right; }
+.ticker-attr { padding-top: 10px; padding-bottom: 4px; text-align: right; }
 .radar-side { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .radar-side .radar-list { flex: none; }
 
@@ -378,7 +378,7 @@ h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(
   .stamp { display: none; }
 }
 @media (max-width: 640px) {
-  .wrap { padding: 0 18px; }
+  .wrap { padding-left: 18px; padding-right: 18px; }
   .nav-row { height: 64px; }
   .mark { width: 34px; height: 34px; } .word { font-size: 21px; }
   .nav.open .links { top: 64px; }
