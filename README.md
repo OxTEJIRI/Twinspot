@@ -16,6 +16,10 @@ Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-ta
 ## What it does
 
 - **Check a token.** Paste an address and get a verdict: a green "Looks like the real X", a red "Looks like a copy of X", or an amber "Not verified" for tokens it can't vouch for. A copy is shown side by side with the original, followed by the reasons in plain language.
+- **Paste a link instead.** Links from pump.fun, Jupiter, Birdeye, Solscan, DexScreener and GeckoTerminal work. DexScreener and GeckoTerminal links point to a trading pool, so Twinspot looks the pool up on CoinGecko (`GET /onchain/networks/solana/pools/{address}`) and checks the token traded in it.
+- **Get the real one.** When a token is a copy, a button opens the *real* token on Jupiter, with a link to its CoinGecko page. Twinspot only opens a link: it never trades for you.
+- **Warn a friend.** Every result can be shared as a link or as a ready-made X post naming the copy and the real token's address.
+- **Plain-English explainers.** A "?" next to every term (trading pools, mint authority, honeypot...) explains it in one sentence, and "How Twinspot decides" explains the method for newcomers.
 - **Type a name instead.** Searching "dogwifhat" ranks every Solana token that uses the name, marks the real one, and labels the rest.
 - **Scan my wallet.** Connect Phantom or paste an address. Every token you hold is checked, and copies are listed first with the value at risk. This reads your public address only: nothing is signed and nothing is sent.
 - **Every claim is traceable.** Each finding shows which CoinGecko endpoint it came from. Where the data can't answer a question, it says "not verified" instead of guessing.
@@ -30,6 +34,7 @@ CoinGecko data is the whole product. Everything below goes through `lib/cg.js` (
 | Official website and X account, mint and freeze authority, honeypot flag, top-10 holder share | `GET /onchain/networks/solana/tokens/{address}/info` |
 | Finding tokens that use the same name | `GET /onchain/search/pools?query=...&network=solana` |
 | How old a token's first trading pool is | `GET /onchain/networks/solana/tokens/{address}/pools` |
+| Which token a pasted DexScreener or GeckoTerminal pool link is about | `GET /onchain/networks/solana/pools/{address}` |
 
 The logic, in short:
 

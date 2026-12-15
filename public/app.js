@@ -43,17 +43,78 @@ for (const tab of document.querySelectorAll('.tab')) {
   });
 }
 
+// ---------- plain-English explainers ----------
+const TIPS = {
+  pools: 'Trading pools hold the money people trade against. If a pool is small, selling even a little can crash the price, or you may not be able to sell at all.',
+  listed: 'CoinGecko lists a token as a coin only after reviewing it. A listed token is the established one. Copies are almost never listed.',
+  age: 'How long ago the token\'s first trading pool appeared. Copies are usually days or weeks old. The real token has often been around for years.',
+  mint: 'Mint authority means the creator can still create new tokens whenever they like, which can water down everyone else\'s share.',
+  freeze: 'Freeze authority means the creator can lock your tokens so you can\'t move or sell them.',
+  honeypot: 'A honeypot lets you buy but stops you from selling. Your money goes in and can\'t come out.',
+  holders: 'If a few wallets own most of the supply, they can sell all at once and crash the price.',
+  links: 'Copies often list the real project\'s website and X account so they look legitimate. Same links but a different token address is a red flag.',
+  lookalike: 'A look-alike is a different token using the same name or logo. Only the token address is unique: always compare it.',
+  address: 'Every token has a unique address. Names and logos can be copied, but the address can\'t. This is what you check before buying.',
+};
+const tip = (key) => `<button class="tip" type="button" aria-label="What does this mean?" data-tip="${esc(TIPS[key])}">?</button>`;
+const SIGNAL_TIPS = [
+  [/website or X account/i, 'links'],
+  [/Official links/i, 'links'],
+  [/mint unlimited/i, 'mint'],
+  [/freeze/i, 'freeze'],
+  [/honeypot/i, 'honeypot'],
+  [/top 10 wallets/i, 'holders'],
+  [/trading pools/i, 'pools'],
+  [/listed on CoinGecko|Not listed/i, 'listed'],
+  [/same name|logo/i, 'lookalike'],
+  [/old|Trading for|Brand new/i, 'age'],
+];
+const signalTip = (text) => {
+  const hit = SIGNAL_TIPS.find(([re]) => re.test(text));
+  return hit ? tip(hit[1]) : '';
+};
+
+// ---------- "get the real one" and "warn a friend" ----------
+const jupiter = (mint) => `https://jup.ag/swap/SOL-${encodeURIComponent(mint)}`;
+const geckoPage = (id) => `https://www.coingecko.com/en/coins/${encodeURIComponent(id)}`;
+const resultLink = (address) => `${location.origin}/?q=${encodeURIComponent(address)}`;
+
+function realActions(real) {
+  if (!real?.address) return '';
+  return `<div class="actions">
+    <a class="btn good" href="${jupiter(real.address)}" target="_blank" rel="noopener">Get the real ${esc(real.symbol || real.name)} on Jupiter ↗</a>
+    ${real.cgId ? `<a class="btn" href="${geckoPage(real.cgId)}" target="_blank" rel="noopener">See it on CoinGecko ↗</a>` : ''}
+    <p class="fine">Opens Jupiter with the real token's address filled in. Twinspot never trades for you. Check that the address on Jupiter ends in <b>${esc(real.address.slice(-4))}</b>.</p>
+  </div>`;
+}
+
+function shareText(r) {
+  const t = r.token;
+  const name = t.name || 'this token';
+  if (r.verdict === 'copy' && r.real) return `Heads up: this "${name}" (${short(t.address)}) looks like a copy. The real ${r.real.name} is ${r.real.address}. Checked with Twinspot:`;
+  if (r.verdict === 'real') return `${name} (${short(t.address)}) checks out as the real one. Checked with Twinspot:`;
+  return `Couldn't verify "${name}" (${short(t.address)}). Be careful before buying. Checked with Twinspot:`;
+}
+
+function shareBar(r) {
+  const link = resultLink(r.token.address);
+  const x = `https://x.com/intent/post?text=${encodeURIComponent(shareText(r))}&url=${encodeURIComponent(link)}`;
+  return `<div class="share"><span>${r.verdict === 'copy' ? 'Warn a friend' : 'Share this check'}</span>
+    <a class="btn" href="${x}" target="_blank" rel="noopener">Post on X ↗</a>
+    <button class="btn" data-copy="${esc(link)}" data-label="Copy link">Copy link</button></div>`;
+}
+
 // ---------- check a token ----------
 function tokenCard(title, t, extra = '') {
   return `<div class="card"><h3>${esc(title)}</h3>
     <div class="tok">${logo(t)}<div><b>${esc(t.name || 'Unknown')}</b><small>${esc(t.symbol || '')}</small></div></div>
     <ul class="facts">
-      <li><span>In trading pools</span><span>${money(t.liquidity)}</span></li>
-      <li><span>Trading for</span><span>${ageText(t.age)}</span></li>
-      <li><span>On CoinGecko</span><span>${t.cgId ? 'Yes' : 'No'}</span></li>
+      <li><span>In trading pools ${tip('pools')}</span><span>${money(t.liquidity)}</span></li>
+      <li><span>Trading for ${tip('age')}</span><span>${ageText(t.age)}</span></li>
+      <li><span>On CoinGecko ${tip('listed')}</span><span>${t.cgId ? 'Yes' : 'No'}</span></li>
       ${extra}
     </ul>
-    <div class="addr">${esc(t.address)}<button data-copy="${esc(t.address)}">copy</button></div></div>`;
+    <div class="addr">${esc(t.address)} <button data-copy="${esc(t.address)}" data-label="copy">copy</button> ${tip('address')}</div></div>`;
 }
 
 function renderAddress(r) {
@@ -64,7 +125,7 @@ function renderAddress(r) {
       ? `<div class="compare one">${tokenCard(r.verdict === 'real' ? 'The token' : 'This token', t)}</div>`
       : '';
   const signals = r.signals
-    .map((s) => `<div class="sig"><span class="dot ${s.level}"></span><div>${esc(s.text)}<small>source: ${esc(s.src)}</small></div></div>`)
+    .map((s) => `<div class="sig"><span class="dot ${s.level}"></span><div>${esc(s.text)} ${signalTip(s.text)}<small>source: ${esc(s.src)}</small></div></div>`)
     .join('');
   const others = (r.lookalikes || []).filter((l) => !r.real || l.address !== r.real.address);
   const list = others.length
@@ -76,11 +137,16 @@ function renderAddress(r) {
         )
         .join('')}</div></details>`
     : '';
-  return `<div class="verdict ${r.verdict}"><div class="badge">${ICON[r.verdict]}</div>
+  const via =
+    r.resolvedVia === 'link' ? `<p class="fine">Found the token address in your link.</p>` : r.resolvedVia === 'pool' ? `<p class="fine">Your link pointed to a trading pool, so we checked the token traded in it.</p>` : '';
+  const real = r.verdict === 'copy' ? r.real : r.verdict === 'real' ? r.token : null;
+  return `${via}<div class="verdict ${r.verdict}"><div class="badge">${ICON[r.verdict]}</div>
       <div><h2>${esc(r.headline)}</h2><p>${esc(r.summary)}</p></div></div>
+    ${real ? realActions(real) : ''}
     ${cards}
     <div class="signals"><h3>What we found</h3>${signals}</div>
-    ${list}`;
+    ${list}
+    ${t.name ? shareBar(r) : ''}`;
 }
 
 function renderName(r) {
@@ -93,6 +159,7 @@ function renderName(r) {
       (t) => `<div class="item ${t.verdict}">${logo(t)}<div class="mid">
         <b>${esc(t.name)}</b> <small>${esc(t.symbol)}</small> <span class="pill ${t.verdict}">${esc(t.headline)}</span>
         <div class="meta">${money(t.liquidity)} in pools · ${ageText(t.age)} · ${esc(short(t.address))}</div></div>
+        ${t.headline === 'The real one' ? `<a class="go good" href="${jupiter(t.address)}" target="_blank" rel="noopener">Get it ↗</a>` : ''}
         <button class="go" data-check="${esc(t.address)}">Check</button></div>`,
     )
     .join('');
@@ -108,6 +175,7 @@ async function runCheck(q) {
   try {
     const r = await api(`/api/check?q=${encodeURIComponent(q.trim())}`);
     out.innerHTML = r.kind === 'name' ? renderName(r) : renderAddress(r);
+    if (r.kind === 'address' && r.address) history.replaceState(null, '', `?q=${encodeURIComponent(r.address)}`);
   } catch (e) {
     out.innerHTML = errBox(e.message);
   }
@@ -128,7 +196,8 @@ document.addEventListener('click', (e) => {
   const cp = e.target.closest('[data-copy]');
   if (cp) {
     navigator.clipboard?.writeText(cp.dataset.copy);
-    cp.textContent = 'copied';
+    cp.textContent = 'Copied ✓';
+    setTimeout(() => (cp.textContent = cp.dataset.label || 'copy'), 1500);
   }
 });
 

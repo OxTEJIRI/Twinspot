@@ -88,3 +88,27 @@ footer a { color: var(--teal); }
   .compare { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr; }
   .row { flex-wrap: wrap; } .item { flex-wrap: wrap; } .tag { font-size: 16px; }
 }
+
+/* ---------- explainers ---------- */
+.tip { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #cfc8b8; background: #fff; color: var(--mute); font-size: 11px; font-weight: 700; padding: 0; vertical-align: 1px; margin-left: 2px; }
+.tip:hover, .tip:focus { border-color: var(--teal); color: var(--teal); outline: none; }
+.tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; z-index: 10; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: min(280px, 80vw); background: var(--ink); color: #fff; font: 400 13px/1.45 ui-sans-serif, system-ui, sans-serif; text-align: left; text-transform: none; letter-spacing: 0; padding: 10px 12px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.18); white-space: normal; }
+.facts .tip:hover::after, .facts .tip:focus::after { left: 0; transform: none; }
+
+/* ---------- actions & share ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.btn { display: inline-block; text-decoration: none; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--teal); color: var(--teal); }
+.btn.good { background: var(--good); border-color: var(--good); color: #fff; }
+.btn.good:hover { filter: brightness(1.08); color: #fff; }
+.fine { flex-basis: 100%; margin: 6px 0 10px; color: var(--mute); font-size: 13px; }
+.share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--card); border: 1px dashed var(--line); border-radius: var(--r); padding: 12px 16px; margin: 14px 0; }
+.share span { font-weight: 700; margin-right: auto; }
+a.go { text-decoration: none; color: inherit; }
+.go.good { background: var(--good); color: #fff !important; border-color: var(--good); }
+
+/* ---------- how it works ---------- */
+.how { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 4px 18px; margin: 0 0 18px; }
+.how summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--teal); }
+.how ol { margin: 0 0 14px; padding-left: 20px; color: #3b3b42; }
+.how li { margin: 6px 0; }

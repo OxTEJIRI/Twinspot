@@ -25,7 +25,7 @@
 
     <section id="check" class="panel">
       <form id="checkForm" class="row" autocomplete="off">
-        <input id="q" type="text" placeholder="Paste a token address, or type a name like BONK" aria-label="Token address or name" spellcheck="false" />
+        <input id="q" type="text" placeholder="Paste a token address or link, or type a name like BONK" aria-label="Token address, link or name" spellcheck="false" />
         <button class="primary" type="submit">Check</button>
       </form>
       <p class="chips">Try:
@@ -33,6 +33,16 @@
         <button class="chip" data-q="bonk">bonk</button>
         <button class="chip" data-q="FXY7wYo5N5BhXFsJ8izNgiScQatuUgHHbdgbvLfppump">a known copy</button>
       </p>
+      <details class="how">
+        <summary>New to this? How Twinspot decides</summary>
+        <ol>
+          <li><b>Names and logos can be copied. Addresses can't.</b> Every token has a unique address, and that's what tells the real one apart.</li>
+          <li><b>We find every token using the same name or logo</b>, using CoinGecko's Solana data. We compare logos picture by picture, so a re-saved copy still matches.</li>
+          <li><b>The real one is the token CoinGecko lists.</b> Copies are almost never listed, and they're usually much newer and hold far less money.</li>
+          <li><b>We show our work.</b> Every finding says where it came from. If we can't tell, we say "Not verified" instead of guessing.</li>
+          <li>You can paste a link from pump.fun, DexScreener, Jupiter, Birdeye, Solscan or GeckoTerminal. We'll find the token in it.</li>
+        </ol>
+      </details>
       <div id="checkOut" aria-live="polite"></div>
     </section>
 
@@ -42,7 +52,7 @@
         <button id="connect" class="primary">Connect Phantom</button>
         <span class="or">or</span>
         <form id="walletForm" class="row grow" autocomplete="off">
-          <input id="addr" type="text" placeholder="Paste a wallet address" aria-label="Wallet address" spellcheck="false" />
+          <input id="addr" type="text" placeholder="Paste a wallet address or Solscan link" aria-label="Wallet address" spellcheck="false" />
           <button class="ghost" type="submit">Scan</button>
         </form>
       </div>

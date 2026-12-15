@@ -1,7 +1,7 @@
 // Unit tests for the decision logic (no network needed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { norm, sameName, judge } from '../lib/engine.js';
+import { norm, sameName, judge, addressesIn } from '../lib/engine.js';
 
 const tok = (o) => ({ address: 'A'.repeat(44), name: 'Token', symbol: 'TKN', image: null, cgId: null, price: 1, liquidity: 500_000, volume24h: 1, marketCap: 1, ...o });
 const info = (o = {}) => ({ websites: ['https://real.xyz'], twitter: 'real', gtScore: 50, verified: false, holders: 100, top10: 20, mintAuthority: 'no', freezeAuthority: 'no', honeypot: 'no', categories: [], ...o });
@@ -48,4 +48,12 @@ test('a much bigger unlisted look-alike makes a small token a likely copy', () =
   const r = judge(tok({ name: 'Foo', liquidity: 2_000 }), info(), days(5), [big]);
   assert.equal(r.verdict, 'copy');
   assert.match(r.headline, /Possibly/);
+});
+
+test('addressesIn pulls the token out of common links and skips SOL/USDC', () => {
+  const wif = 'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';
+  assert.deepEqual(addressesIn(`https://jup.ag/swap/SOL-${wif}`), [wif]);
+  assert.deepEqual(addressesIn(`https://birdeye.so/token/${wif}?chain=solana`), [wif]);
+  assert.deepEqual(addressesIn(`https://jup.ag/swap?sell=So11111111111111111111111111111111111111112&buy=${wif}`), [wif]);
+  assert.deepEqual(addressesIn('https://example.com/hello'), []);
 });
