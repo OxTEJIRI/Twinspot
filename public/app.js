@@ -78,6 +78,12 @@ function shareText(r) {
 }
 const xLink = (r) => `https://x.com/intent/post?text=${encodeURIComponent(shareText(r))}&url=${encodeURIComponent(resultLink(r.token.address))}`;
 
+// ---------- attribution (Coingecko attribution guide: next to the data, linked) ----------
+const CG_URL = 'https://www.coingecko.com/en/api?utm_source=twinspot&utm_medium=referral';
+const GT_URL = 'https://www.geckoterminal.com/?utm_source=twinspot&utm_medium=referral';
+const attribution = (extra = '') =>
+  `<p class="attr">Token and market data: <a href="${CG_URL}" target="_blank" rel="noopener">Powered by Coingecko API</a> · <a href="${GT_URL}" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a>${extra}</p>`;
+
 // ---------- result: one token ----------
 const ICON = {
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6"/><path d="M12 17h.01"/></svg>',
@@ -155,7 +161,8 @@ function renderAddress(r) {
     </aside>`;
   return `${via}${verdictPanel(r)}
     ${r.real ? diffTable(r) : factsCard(r)}
-    <div class="split"><section class="card"><div class="card-head"><h3>What we found</h3></div>${signals}</section>${side}</div>`;
+    <div class="split"><section class="card"><div class="card-head"><h3>What we found</h3></div>${signals}</section>${side}</div>
+    ${attribution()}`;
 }
 
 function renderName(r) {
@@ -169,7 +176,7 @@ function renderName(r) {
         <div class="meta">${money(t.liquidity)} in pools · ${ageText(t.age)} · ${esc(short(t.address))}</div></div>
         <div class="acts">${t.headline === 'The real one' ? `<a class="btn primary small" style="height:auto" href="${jupiter(t.address)}" target="_blank" rel="noopener">Get it ↗</a>` : ''}<button class="btn ghost small" data-check="${esc(t.address)}">Check</button></div></div>`)
     .join('');
-  return `<section class="card"><div class="card-head"><h3>Which one is the real ${esc(r.query)}?</h3></div><p class="lead" style="margin-bottom:16px">${lead}</p><div class="rank">${items}</div></section>`;
+  return `<section class="card"><div class="card-head"><h3>Which one is the real ${esc(r.query)}?</h3></div><p class="lead" style="margin-bottom:16px">${lead}</p><div class="rank">${items}</div></section>${attribution()}`;
 }
 
 function renderWallet(r) {
@@ -186,7 +193,8 @@ function renderWallet(r) {
     .join('');
   return `${head}
     <div class="summary"><div class="stat copy"><b>${s.copies}</b><span>look like copies</span></div><div class="stat caution"><b>${s.unverified}</b><span>not verified</span></div><div class="stat real"><b>${s.listed}</b><span>listed</span></div></div>
-    <section class="card"><div class="card-head"><h3>Your tokens</h3><span>${r.total > r.shown ? `Showing ${r.shown} of ${r.total}` : `${r.total} token${r.total === 1 ? '' : 's'}`}</span></div><div class="rank">${rows}</div></section>`;
+    <section class="card"><div class="card-head"><h3>Your tokens</h3><span>${r.total > r.shown ? `Showing ${r.shown} of ${r.total}` : `${r.total} token${r.total === 1 ? '' : 's'}`}</span></div><div class="rank">${rows}</div></section>
+    ${attribution(' · Wallet balances read from Solana')}`;
 }
 
 // ---------- running a check ----------

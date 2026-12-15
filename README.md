@@ -52,6 +52,8 @@ The logic, in short:
 3. **Copies borrow the original's identity.** If an unlisted token uses the same website or X handle as the listed one, that is called out as a red flag.
 4. **Risk signals** add context: pool age, liquidity, mint/freeze authority, honeypot flag, holder concentration.
 
+**Attribution.** Following Coingecko's [attribution guide](https://brand.coingecko.com/resources/attribution-guide), every place the app shows Coingecko data carries a linked "Powered by Coingecko API" credit right under it, and on-chain data also credits GeckoTerminal: the live price strip, the Copy radar, every check result, name search and wallet scan, and the footer.
+
 The decision rules live in `judge()` in [`lib/engine.js`](lib/engine.js) and are covered by `npm test`.
 
 ## How Solana is used
